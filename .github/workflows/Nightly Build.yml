@@ -115,11 +115,10 @@ jobs:
       id: build
       run: |
         cd ${{ steps.pwd.outputs.workspace-folder }}/fox_${{ env.MANIFEST_BRANCH }}
-        set +e
-        source build/envsetup.sh
-        source ${{ env.DEVICE_PATH }}/vendorsetup.sh
-        export ALLOW_MISSING_DEPENDENCIES=true
         set -eo pipefail
+        source build/envsetup.sh
+        export ALLOW_MISSING_DEPENDENCIES=true
+        source ${{ env.DEVICE_PATH }}/vendorsetup.sh
         lunch ${{ env.MAKEFILE_NAME }}-ap2a-eng
         mka adbd ${{ env.BUILD_TARGET }}image -j$(nproc --all) 2>&1 | tee ${{ steps.pwd.outputs.workspace-folder }}/build.log
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
