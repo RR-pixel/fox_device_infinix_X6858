@@ -33,10 +33,9 @@ on fs
     wait /dev/block/platform/soc/11270000.ufshci
     symlink /dev/block/platform/soc/11270000.ufshci /dev/block/bootdevice
     wait /dev/block/by-name/persist 10
-    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist ro nosuid nodev noatime
-    # OrangeFox does not always expose ro.crypto.* early; set after persist for mobicore.
-    setprop ro.crypto.type file
-    setprop ro.crypto.state encrypted
+    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist nosuid nodev noatime
+    # Set crypto props only if persist mounted (OrangeFox often lacks ro.crypto.* early).
+    exec -- /system/bin/sh -c 'grep -q " /mnt/vendor/persist " /proc/mounts && setprop ro.crypto.type file && setprop ro.crypto.state encrypted'
 
 on property:persist.vendor.mtk.pl_lnk=1
     symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
