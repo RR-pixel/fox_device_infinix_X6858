@@ -19,3 +19,22 @@ python3 tools/patch_adaptive_ts.py \
 ```
 
 Do not use the X6850 reference module or its patch script; vermagic and image layout differ.
+
+## vendor_boot repack (local size test / flash without full CI)
+
+From a **stock** or **build** `vendor_boot.img`, swap only the recovery ramdisk fragment:
+
+```bash
+# Unpack
+python3 tools/unpack_vendor_boot.py vendor_boot.img /tmp/vb_out
+
+# (optional) trim overlay under /tmp/vb_out/ramdisk_1_recovery/ …
+
+# Repack recovery directory → ZSTD cpio
+python3 tools/repack_recovery_ramdisk.py /tmp/vb_out/ramdisk_1_recovery -o /tmp/recovery.cpio.zst
+
+# Rebuild 64 MiB vendor_boot (keeps platform fragment, DTB, AVB footer from template image)
+python3 tools/make_vendor_boot.py vendor_boot.img /tmp/recovery.cpio.zst vendor_boot_new.img
+```
+
+`make_vendor_boot.py` already lived in this tree; `repack_recovery_ramdisk.py` is the missing pack step.
