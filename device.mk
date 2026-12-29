@@ -100,9 +100,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.health-service.example_recovery
 
-# Keystore2
+# Keystore2 / Gatekeeper / Keymint (NDK libs for Trustonic HALs in ramdisk overlay)
 PRODUCT_PACKAGES += \
-    android.system.keystore2
+    android.system.keystore2 \
+    android.hardware.security.rkp-V3-ndk \
+    android.hardware.security.secureclock-V1-ndk \
+    android.hardware.security.sharedsecret-V1-ndk \
+    android.hardware.gatekeeper-V1-ndk \
+    android.hardware.security.keymint-V3-ndk
 
 # verbose_abort shim
 PRODUCT_PACKAGES += \

@@ -11,8 +11,8 @@ OF_ENABLE_ALL_PARTITION_TOOLS := 1
 # Casefolding
 OF_FORCE_CASEFOLDING := 1
 
-# Skip decryption
-OF_SKIP_FBE_DECRYPTION := 1
+# Keymaster (matches system.prop keymaster_ver=4.1)
+OF_DEFAULT_KEYMASTER_VERSION := 4.1
 
 # AIDL Boot HAL
 OF_USE_AIDL_BOOT_CONTROL := 1

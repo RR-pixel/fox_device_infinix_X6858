@@ -1,0 +1,29 @@
+# Trustonic / mcRegistry (binaries and registry from firmware dump overlay).
+# mobicore -r list: only .drbin files shipped under vendor/app/mcRegistry/ (9 files on X6858 dump).
+
+service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry \
+    -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/05070000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/050d0000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/05120000000000000000000000000001.drbin \
+    -r /vendor/app/mcRegistry/07150000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/07170000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/07210000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/08050000000000000000000000003419.drbin \
+    -r /vendor/app/mcRegistry/5020170115e016302017012521300000.drbin \
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    disabled
+
+on init
+    mkdir /mnt/vendor/persist 0771 root root
+
+on post-fs
+    chown root root /mnt/vendor/persist
+    chmod 0771 /mnt/vendor/persist
+    mkdir /mnt/vendor/persist/mcRegistry 0771 root root
+    mkdir /mnt/vendor/persist/mcRegistry/tee_logs 0771 root root
+
+on post-fs-data
+    mkdir /data/vendor/mcRegistry 0775 root root

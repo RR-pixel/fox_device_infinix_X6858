@@ -21,22 +21,17 @@
 
 device_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 workspace_root="$(cd "${device_dir}/../../.." && pwd)"
-# Stage 1 (boot + touch + decrypt): use the two patches proven bootable at e3e1f0b first.
-# Stage 2 (after first device test passes): switch to the X6850 stack below.
-# Enforcing patches 05, 08, 11 stay excluded (permissive recovery request).
+# Stage 2 — FBE decrypt (Stage 1 boot test passed on device 2026-12-29).
+# Enforcing patches 05, 08, 11 stay excluded (permissive recovery).
+# 01-patch-vibration skipped on X6858 (regulator_vibrator, not leds/vibrator patch path).
 patch_files=(
-    "${device_dir}/patches/stage1-boot/01-patch-health-hal.patch"
-    "${device_dir}/patches/stage1-boot/02-patch-native-vendor-ramdisk.patch"
+    "${device_dir}/patches/02-patch-health-hal.patch"
+    "${device_dir}/patches/04-patch-native-vendor-ramdisk.patch"
+    "${device_dir}/patches/06-patch-fbe-auth-token.patch"
+    "${device_dir}/patches/07-patch-sideload-install-once.patch"
+    "${device_dir}/patches/09-patch-fastboot-ready.patch"
+    "${device_dir}/patches/10-patch-fbe-prepare-format.patch"
 )
-
-# Stage 2 candidates (not enabled yet):
-#    patches/01-patch-vibration.patch
-#    patches/02-patch-health-hal.patch
-#    patches/04-patch-native-vendor-ramdisk.patch
-#    patches/06-patch-fbe-auth-token.patch
-#    patches/07-patch-sideload-install-once.patch
-#    patches/09-patch-fastboot-ready.patch
-#    patches/10-patch-fbe-prepare-format.patch
 
 export ALLOW_MISSING_DEPENDENCIES=true
 export FOX_BUILD_DEVICE=X6858
