@@ -18,8 +18,6 @@ on init
     setprop sys.usb.controller "musb-hdrc"
     setprop sys.usb.ffs.aio_compat 1
     setprop crypto.ready 1
-    setprop ro.crypto.type file
-    setprop ro.crypto.state encrypted
 
     setprop ro.board.api_level 202504
 
@@ -36,6 +34,9 @@ on fs
     symlink /dev/block/platform/soc/11270000.ufshci /dev/block/bootdevice
     wait /dev/block/by-name/persist 10
     mount ext4 /dev/block/by-name/persist /mnt/vendor/persist ro nosuid nodev noatime
+    # OrangeFox does not always expose ro.crypto.* early; set after persist for mobicore.
+    setprop ro.crypto.type file
+    setprop ro.crypto.state encrypted
 
 on property:persist.vendor.mtk.pl_lnk=1
     symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
