@@ -35,7 +35,8 @@ on fs
     wait /dev/block/by-name/persist 10
     mount ext4 /dev/block/by-name/persist /mnt/vendor/persist
     install_keyring
-    # TEE trustlets must exist before mobicore starts (property trigger below).
+    # init mkdir is not recursive — create /data before /data/vendor (also baked in ramdisk overlay).
+    mkdir /data 0775 root root
     mkdir /data/vendor 0775 root root
     mkdir /data/vendor/mcRegistry 0775 root root
     copy /vendor/app/mcRegistry/020f0000000000000000000000000000.tlbin /data/vendor/mcRegistry/020f0000000000000000000000000000.tlbin
