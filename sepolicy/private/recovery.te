@@ -9,7 +9,13 @@ recovery_only(`
   # permissive hal_bootctl_default;
 
   # Embedded libvold (patch 10): ForkExecvp vold_prepare_subdirs for CE storage.
+  # Helper domain is enforcing even when recovery is permissive (no patch 05).
+  # Child inherits recovery fds (log, GUI, linker); ref mt6789-vendor16 allows rootfs.
+  permissive vold_prepare_subdirs;
   domain_trans(recovery, vold_prepare_subdirs_exec, vold_prepare_subdirs)
+  domain_trans(recovery, rootfs, vold_prepare_subdirs)
+  allow vold_prepare_subdirs rootfs:file r_file_perms;
+  allow vold_prepare_subdirs rootfs:dir r_dir_perms;
   allow vold_prepare_subdirs tmpfs:dir search;
   allow vold_prepare_subdirs recovery:fd use;
   allow vold_prepare_subdirs recovery:fifo_file { read write getattr };
