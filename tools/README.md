@@ -20,6 +20,29 @@ python3 tools/patch_adaptive_ts.py \
 
 Do not use the X6850 reference module or its patch script; vermagic and image layout differ.
 
+## Trustonic keymint / gatekeeper (static requirements)
+
+`analyze_trustonic_hal.py` reads the recovery HAL binaries (same method as auditing
+`adaptive-ts.ko`: facts from the artifact, not log guessing).
+
+```bash
+python3 tools/analyze_trustonic_hal.py \
+  --dump-registry /path/to/tmp/out/vendor/app/mcRegistry \
+  --ref-registry /path/to/ref_X6850/recovery/root/vendor/app/mcRegistry
+```
+
+It prints:
+
+- **NEEDED** shared libraries (explains cara B vs stock `rkp-V1-ndk`)
+- **Hard-coded** `vendor/app/mcRegistry/*.tlbin` paths (keymint only embeds `0706…4d`)
+- **Persist keybox** paths used for attestation (optional for decrypt)
+- SHA checks: overlay `0706*` must match **X6858 dump**, not X6850 ref (trustlet differs)
+- mobicore `-r` list from `init.tee.rc`
+
+Keymint boot chain (MTK `TlcKM`): `mcOpenDevice` → `mcOpenTrustlet(vendor/...0706….tlbin)` →
+`mcOpenSession`. Gatekeeper uses `mcOpenSession` only; trustlet `0717…` comes from
+`/data/vendor/mcRegistry/` (init copy / ramdisk preseed).
+
 ## vendor_boot repack (local size test / flash without full CI)
 
 From a **stock** or **build** `vendor_boot.img`, swap only the recovery ramdisk fragment:
