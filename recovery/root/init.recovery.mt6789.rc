@@ -34,7 +34,20 @@ on fs
     symlink /dev/block/platform/soc/11270000.ufshci /dev/block/bootdevice
     wait /dev/block/by-name/persist 10
     mount ext4 /dev/block/by-name/persist /mnt/vendor/persist
-    # OrangeFox does not expose ro.crypto.* early; set after persist for mobicore.
+    install_keyring
+    # TEE trustlets must exist before mobicore starts (property trigger below).
+    mkdir /data/vendor 0775 root root
+    mkdir /data/vendor/mcRegistry 0775 root root
+    copy /vendor/app/mcRegistry/020f0000000000000000000000000000.tlbin /data/vendor/mcRegistry/020f0000000000000000000000000000.tlbin
+    copy /vendor/app/mcRegistry/05070000000000000000000000000000.tlbin /data/vendor/mcRegistry/05070000000000000000000000000000.tlbin
+    copy /vendor/app/mcRegistry/050d0000000000000000000000000000.tlbin /data/vendor/mcRegistry/050d0000000000000000000000000000.tlbin
+    copy /vendor/app/mcRegistry/05120000000000000000000000000001.tlbin /data/vendor/mcRegistry/05120000000000000000000000000001.tlbin
+    copy /vendor/app/mcRegistry/07150000000000000000000000000000.tlbin /data/vendor/mcRegistry/07150000000000000000000000000000.tlbin
+    copy /vendor/app/mcRegistry/07170000000000000000000000000000.tlbin /data/vendor/mcRegistry/07170000000000000000000000000000.tlbin
+    copy /vendor/app/mcRegistry/07210000000000000000000000000000.tlbin /data/vendor/mcRegistry/07210000000000000000000000000000.tlbin
+    copy /vendor/app/mcRegistry/08050000000000000000000000003419.tlbin /data/vendor/mcRegistry/08050000000000000000000000003419.tlbin
+    copy /vendor/app/mcRegistry/5020170115e016302017012521300000.tlbin /data/vendor/mcRegistry/5020170115e016302017012521300000.tlbin
+    # OrangeFox does not expose ro.crypto.* early; set after persist + mcRegistry for mobicore.
     setprop ro.crypto.type file
     setprop ro.crypto.state encrypted
 

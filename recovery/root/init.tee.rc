@@ -1,6 +1,6 @@
 # Trustonic / mcRegistry (binaries and registry from firmware dump overlay).
 # -r preload: only drivers that stock mobicore may load at daemon start (not KeyMint/GK TA 0715/0717/0805).
-# Runtime trustlets (0715 keymint, 0717 gatekeeper, 0805): .tlbin under /data/vendor/mcRegistry (see post-fs copy).
+# Runtime trustlets (0715 keymint, 0717 gatekeeper, 0805): .tlbin copied in init.recovery `on fs` before mobicore start.
 
 service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry \
     -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin \
@@ -22,19 +22,6 @@ on post-fs
     chmod 0771 /mnt/vendor/persist
     mkdir /mnt/vendor/persist/mcRegistry 0771 root root
     mkdir /mnt/vendor/persist/mcRegistry/tee_logs 0771 root root
-
-    # TEE runtime trustlets (ROM uses /data/vendor/mcRegistry; recovery has no decrypted /data).
-    mkdir /data/vendor 0775 root root
-    mkdir /data/vendor/mcRegistry 0775 root root
-    copy /vendor/app/mcRegistry/020f0000000000000000000000000000.tlbin /data/vendor/mcRegistry/020f0000000000000000000000000000.tlbin
-    copy /vendor/app/mcRegistry/05070000000000000000000000000000.tlbin /data/vendor/mcRegistry/05070000000000000000000000000000.tlbin
-    copy /vendor/app/mcRegistry/050d0000000000000000000000000000.tlbin /data/vendor/mcRegistry/050d0000000000000000000000000000.tlbin
-    copy /vendor/app/mcRegistry/05120000000000000000000000000001.tlbin /data/vendor/mcRegistry/05120000000000000000000000000001.tlbin
-    copy /vendor/app/mcRegistry/07150000000000000000000000000000.tlbin /data/vendor/mcRegistry/07150000000000000000000000000000.tlbin
-    copy /vendor/app/mcRegistry/07170000000000000000000000000000.tlbin /data/vendor/mcRegistry/07170000000000000000000000000000.tlbin
-    copy /vendor/app/mcRegistry/07210000000000000000000000000000.tlbin /data/vendor/mcRegistry/07210000000000000000000000000000.tlbin
-    copy /vendor/app/mcRegistry/08050000000000000000000000003419.tlbin /data/vendor/mcRegistry/08050000000000000000000000003419.tlbin
-    copy /vendor/app/mcRegistry/5020170115e016302017012521300000.tlbin /data/vendor/mcRegistry/5020170115e016302017012521300000.tlbin
 
 on property:ro.crypto.type=file && property:ro.crypto.state=encrypted
     mkdir /data/vendor/mcRegistry 0775 root root
