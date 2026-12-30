@@ -7,4 +7,10 @@ recovery_only(`
   # mencatat semua denial berikutnya tanpa memblokir HAL.
   # Belum terverifikasi lolos kompilasi di build kita.
   # permissive hal_bootctl_default;
-')
+
+  # Embedded libvold (patch 10): ForkExecvp → vold_prepare_subdirs for CE storage.
+  domain_trans(recovery, vold_prepare_subdirs_exec, vold_prepare_subdirs)
+  allow vold_prepare_subdirs tmpfs:dir search;
+  allow vold_prepare_subdirs recovery:fd use;
+  allow vold_prepare_subdirs recovery:fifo_file { read write getattr };
+`)

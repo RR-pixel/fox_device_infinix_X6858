@@ -2,3 +2,6 @@
 # untuk misc_block_device (sdc3 di X6858).
 /dev/block/by-name/misc u:object_r:misc_block_device:s0
 /dev/block/platform/(bootdevice|soc/11270000\.ufshci)/by-name/misc u:object_r:misc_block_device:s0
+
+# Patch 10 fscrypt: helper must not stay rootfs or entrypoint denies (permissive=0).
+/system/bin/vold_prepare_subdirs u:object_r:vold_prepare_subdirs_exec:s0
