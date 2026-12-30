@@ -19,6 +19,7 @@ tr_misc     		/tr_misc		auto		ro													       			wait,slotselect,logical,n
 tr_preload			/tr_preload		auto		ro																	wait,slotselect,logical,nofail
 tr_product			/tr_product		auto		ro																	wait,slotselect,logical,nofail
 tr_region			/tr_region		auto		ro																	wait,slotselect,logical,nofail
+tr_overlayfs		/tr_overlayfs	auto		ro																	wait,slotselect,logical,nofail
 
 # Userdata partition
 /dev/block/by-name/metadata	/metadata		ext4		noatime,nosuid,nodev,discard														wait,check,formattable,first_stage_mount
