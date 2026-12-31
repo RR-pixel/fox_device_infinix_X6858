@@ -23,17 +23,17 @@ Camera                  | 50 MP (wide); 2 MP (macro); 13 MP (front)
 
 ## Features
 
-- [ ] ADB
-- [ ] Decryption
-- [ ] Display
-- [ ] Fasbootd
+- [x] ADB
+- [x] Decryption
+- [x] Display
+- [ ] Fastbootd
 - [ ] Flashing
-- [ ] MTP
+- [x] MTP
 - [ ] Sideload
-- [ ] USB OTG
-- [ ] Flashlight (Stage 3 — build belum diverifikasi di device)
-- [ ] Vibrator
-- [ ] MicroSD
+- [x] USB OTG
+- [ ] Flashlight (dropped — see logs/snapshot-stage3-feature-matrix.md)
+- [x] Vibrator
+- [ ] MicroSD (device has no slot)
 
 ## Building
 
