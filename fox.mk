@@ -17,8 +17,9 @@ OF_DEFAULT_KEYMASTER_VERSION := 4.1
 # AIDL Boot HAL
 OF_USE_AIDL_BOOT_CONTROL := 1
 
-# Camera torch not supported on this device (see docs/DEVICE_NOTES.md#flashlight).
-OF_FLASHLIGHT_ENABLE := 0
+# Camera torch (MTK torch_level symlinked to brightness in init; modules under recovery/root/lib/modules/torch/)
+OF_FLASHLIGHT_ENABLE := 1
+OF_FL_PATH1 := /sys/devices/virtual/torch/torch
 
 # Additional configs
 OF_SUPPORT_VBMETA_AVB2_PATCHING := 1

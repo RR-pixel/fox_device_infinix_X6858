@@ -40,7 +40,7 @@ Status meanings:
 | **Updating partition details…** | After decrypt, OrangeFox walks `/data` to estimate backup size (~tens of GB). Can take ~1 minute on full userdata; not a decrypt failure. |
 | **Lock screen after timeout** | Shows clock / battery / temperature without re-prompting pattern; swipe-up may need several attempts. |
 | **Recovery reboot** | Full reboot clears CE keys in RAM — pattern entry is expected again. |
-| **Flashlight** | **Not supported** in this tree; see `docs/DEVICE_NOTES.md#flashlight`. |
+| **Flashlight** | **Experimental** — overlay modules + late `insmod`; not tested on hardware yet. See `docs/DEVICE_NOTES.md#flashlight`. |
 
 ## Not tested / not applicable
 
@@ -49,6 +49,7 @@ Status meanings:
 | FastbootD | Not tested |
 | ROM / ZIP flash / OTA | Not tested |
 | A/B slot switch (`bootctl`) | Not tested |
+| Flashlight UI | Not tested |
 | Large restore | Not tested |
 | Format data | Not tested |
 | Sideload | Not tested |

@@ -20,6 +20,15 @@ python3 tools/patch_adaptive_ts.py \
 
 Do not substitute a module from another device; vermagic and image layout must match this firmware.
 
+## Torch modules (`recovery/root/lib/modules/torch/`)
+
+Stock `flashlight.ko` and `tran_flashlight.ko` from `odm_dlkm` ship in the recovery overlay (same pattern as touch). They are **not** in `prebuilt/modules` load lists; `init.recovery.mt6789.rc` loads them after first-stage `tc_*` modules.
+
+```bash
+adb shell ls /lib/modules/torch/
+adb shell "echo 1 > /sys/devices/virtual/torch/torch/torch_level"
+```
+
 ## Trustonic keymint / gatekeeper (static requirements)
 
 `analyze_trustonic_hal.py` reads the recovery HAL binaries (same method as auditing

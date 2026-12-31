@@ -18,13 +18,20 @@ Sepolicy: recovery policy is **permissive** with a small private overlay (`sepol
 
 ## Flashlight
 
-Camera torch is **intentionally disabled** (`OF_FLASHLIGHT_ENABLE := 0`).
+MTK torch uses `flashlight.ko` + `tran_flashlight.ko` from stock `odm_dlkm`.
 
-MTK torch requires `flashlight.ko` + `tran_flashlight.ko` from `odm_dlkm`. Loading them via **`modules.load.recovery`** caused an early-boot failure on device (no UI, no fastboot). Bundling without autoload still risks **first-stage `modules.load`** on normal boot paths on some setups.
+**Current design (same idea as touch):**
 
-This device family is a poor fit for a one-line OrangeFox torch enable: sysfs uses `torch_level`, Fox expects `brightness`, and charger-class dependencies must be loaded in order. Related Note 40 Pro trees have reported the same limitation.
+- Modules live under **`recovery/root/lib/modules/torch/`** (recovery ramdisk overlay only).
+- They are **not** copied into `prebuilt/modules/` and **not** listed in `modules.load` or `modules.load.recovery` (avoids first-stage autoload bootloops).
+- `init.recovery.mt6789.rc` runs `insmod` in order (`flashlight` → `tran_flashlight`) on **`sys.boot_completed=1`**, after first-stage has loaded the `tc_*` charger stack.
+- `OF_FL_PATH1` points at `/sys/devices/virtual/torch/torch`; init symlinks `torch_level` → `brightness` for OrangeFox.
 
-**Do not** re-add torch `.ko` files to `modules.load` or `modules.load.recovery` without a tested lazy-load design.
+Early builds that autoloaded torch via `modules.load.recovery` bricked recovery boot before the UI. **Keep torch out of vendor ramdisk load lists.**
+
+If insmod fails, recovery should still boot; verify with ADB: `ls /lib/modules/torch/` and manual `insmod` before reporting regressions.
+
+Flash **`vendor_boot` only** for tests; keep a stock backup and both slot images if possible.
 
 ## Patches
 
