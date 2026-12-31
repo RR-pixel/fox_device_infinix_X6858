@@ -1,0 +1,8 @@
+# Editor / OS
+*~
+.DS_Store
+.idea/
+.vscode/
+
+# Local OrangeFox tree (if synced inside repo)
+out/

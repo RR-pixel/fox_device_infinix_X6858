@@ -1,61 +1,69 @@
-## OrangeFox device tree for Infinix Note 50 4G (_X6858_)
+# OrangeFox device tree — Infinix Note 50 4G (X6858)
 
-## Device picture
+Custom recovery device tree for **OrangeFox Recovery 14.1** on the Infinix Note 50 4G (**X6858**, MediaTek MT6789, Android 16, **vendor_boot** header v4, metadata + **FBE**).
 
-<p align="left" width="100%">
-<img width="50%" src="https://fdn2.gsmarena.com/vv/pics/infinix/infinix-note50-1.jpg"> 
+<p align="left">
+<img width="50%" src="https://fdn2.gsmarena.com/vv/pics/infinix/infinix-note50-1.jpg" alt="Infinix Note 50">
 </p>
 
-## Device specifications
+## Specifications
 
-Device                  | Infinix Note 50 4G
------------------------:|:-----------------------------------------
-SoC                     | Mediatek Helio G100 Ultimate (6 nm)
-CPU                     | Octa-core (2x2.2 GHz Cortex-A76 & 6x2.0 GHz Cortex-A55)
-GPU                     | Mali-G57 MC2
-Memory                  | 8 GB RAM
-Storage                 | 256 GB (UFS 2.2)
-MicroSD                 | None
-Android Version         | 16.0
-Battery                 | Non-removable 5200 mAh
-Display                 | 1080 x 2436 pixels (~393 ppi density), 6.78 inches
-Camera                  | 50 MP (wide); 2 MP (macro); 13 MP (front)
+| | |
+|--|--|
+| SoC | MediaTek Helio G100 Ultimate (MT6789) |
+| RAM / storage | 8 GB / 256 GB UFS |
+| Display | 6.78″ 1080×2436 |
+| Android | 16 (shipping vendor) |
+| Recovery image | `vendor_boot` (64 MiB), ramdisk fragment + prebuilt kernel / DTB |
 
 ## Features
 
-- [x] ADB
-- [x] Decryption
-- [x] Display
-- [ ] Fastbootd
-- [ ] Flashing
-- [x] MTP
-- [ ] Sideload
-- [x] USB OTG
-- [ ] Flashlight (dropped — see logs/snapshot-stage3-feature-matrix.md)
-- [x] Vibrator
-- [ ] MicroSD (device has no slot)
+Summary of what is verified on hardware vs not tested: **[docs/FEATURES.md](docs/FEATURES.md)**.
 
-## Building
+Maintainer notes (FBE, Trustonic, flashlight, flashing): **[docs/DEVICE_NOTES.md](docs/DEVICE_NOTES.md)**.
 
-Sync OrangeFox 14.1 Manifest:
+| Feature | Status |
+|---------|--------|
+| ADB, display, touch, MTP, USB OTG | Working |
+| FBE decrypt (pattern) | Working |
+| Partition backup / file manager (light test) | Working |
+| Flashlight | Not supported ([details](docs/DEVICE_NOTES.md#flashlight)) |
+| FastbootD, ZIP flash, sideload, slot switch | Not tested |
+| microSD | N/A (no slot) |
 
-```
-git clone https://gitlab.com/OrangeFox/sync.git
-cd sync
-./orangefox_sync.sh --branch 14.1 --path "~/YOUR/PATH/HERE"
-```
+## Build
 
-Clone the device tree:
+1. Sync **OrangeFox 14.1** (see [OrangeFox sync](https://gitlab.com/OrangeFox/sync)).
 
-```
-cd ~/YOUR/PATH/HERE
+2. Clone this tree:
+
+```bash
 git clone https://github.com/RR-pixel/fox_device_infinix_X6858.git -b fox_14.1 ./device/infinix/X6858
 ```
 
-Build:
+3. Build (patches apply via `vendorsetup.sh` on `lunch`):
 
-```
+```bash
 export ALLOW_MISSING_DEPENDENCIES=true
 source build/envsetup.sh
-lunch fox_X6858-ap2a-eng && mka adbd vendorbootimage
+lunch fox_X6858-ap2a-eng
+mka adbd vendorbootimage
 ```
+
+Patchee list: **[docs/PATCHES.md](docs/PATCHES.md)**.
+
+## Flash
+
+Flash `out/target/product/X6858/vendor_boot.img` to **`vendor_boot`** (or `vendor_boot_a` / `vendor_boot_b` on your slot layout). Keep a **stock vendor_boot backup** before testing custom builds.
+
+## Tools
+
+Optional maintainers’ scripts (touch module patch, Trustonic HAL audit, vendor_boot repack): **[tools/README.md](tools/README.md)**.
+
+## License
+
+This device tree is licensed under the **GNU Affero General Public License v3.0** (see [LICENSE](LICENSE)), consistent with the OrangeFox Recovery Project.
+
+## Maintainer
+
+**RR-pixel** — `OF_MAINTAINER` in `fox.mk`.

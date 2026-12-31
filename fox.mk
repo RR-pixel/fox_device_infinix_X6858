@@ -17,8 +17,7 @@ OF_DEFAULT_KEYMASTER_VERSION := 4.1
 # AIDL Boot HAL
 OF_USE_AIDL_BOOT_CONTROL := 1
 
-# Flashlight — dropped (bfc479e autoload bootloop; MTK torch vs Fox path;
-# X6850 ref also lists flashlight as known bug). Do not add to load lists.
+# Camera torch not supported on this device (see docs/DEVICE_NOTES.md#flashlight).
 OF_FLASHLIGHT_ENABLE := 0
 
 # Additional configs

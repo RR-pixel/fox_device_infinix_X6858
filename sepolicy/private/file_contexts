@@ -1,4 +1,3 @@
-# Label partisi misc supaya HAL boot control memakai izin AOSP
-# untuk misc_block_device (sdc3 di X6858).
+# Label misc block device for boot HAL / fastboot (X6858 UFS path).
 /dev/block/by-name/misc u:object_r:misc_block_device:s0
 /dev/block/platform/(bootdevice|soc/11270000\.ufshci)/by-name/misc u:object_r:misc_block_device:s0

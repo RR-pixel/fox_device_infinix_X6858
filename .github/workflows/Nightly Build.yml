@@ -2,8 +2,8 @@ name: Nightly Build
 
 on:
   push:
-    branches: [ never-auto ]   # nonaktifkan auto-trigger dari push biasa
-  workflow_dispatch:            # tetap bisa di-trigger manual kapan perlu
+    branches: [ never-auto ]   # disable push triggers (use workflow_dispatch)
+  workflow_dispatch:
 
 env:
   SYNC_URL: 'https://gitlab.com/OrangeFox/sync.git'

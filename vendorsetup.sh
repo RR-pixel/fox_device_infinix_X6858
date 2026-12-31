@@ -21,9 +21,8 @@
 
 device_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 workspace_root="$(cd "${device_dir}/../../.." && pwd)"
-# Stage 2 — FBE decrypt (Stage 1 boot test passed on device 2026-12-29).
-# Enforcing patches 05, 08, 11 stay excluded (permissive recovery).
-# 01-patch-vibration skipped on X6858 (regulator_vibrator, not leds/vibrator patch path).
+# Source patches for OrangeFox (see docs/PATCHES.md).
+# Patches 05/08/11 (enforcing sepolicy) and 01 (vibration) are not applied on X6858.
 patch_files=(
     "${device_dir}/patches/02-patch-health-hal.patch"
     "${device_dir}/patches/04-patch-native-vendor-ramdisk.patch"

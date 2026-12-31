@@ -1,5 +1,4 @@
-# Memory-optimized CI (referensi: vayu AERA build-aera-vayu.yml).
-# Nightly Build.yml tetap utuh; pakai workflow ini jika runner OOM.
+# Memory-optimized CI (lower parallelism + swap). Use when Nightly Build.yml OOMs.
 name: Build (memory-optimized)
 
 on:
@@ -15,7 +14,7 @@ env:
   DEVICE_NAME: 'X6858'
   MAKEFILE_NAME: 'fox_X6858'
   BUILD_TARGET: 'vendorboot'
-  # Parallel link/compile jobs (GitHub runner ~16 GiB RAM; turunkan jika masih OOM).
+  # Parallel link/compile jobs (GitHub runner ~16 GiB RAM; lower if OOM persists).
   NINJA_JOBS: '4'
 
 jobs:
@@ -131,7 +130,7 @@ jobs:
         source build/envsetup.sh
         export ALLOW_MISSING_DEPENDENCIES=true
 
-        # Soong / Go: kurangi tekanan heap saat bootstrap & sepolicy (AERA vayu).
+        # Soong / Go: limit heap pressure during bootstrap and sepolicy compile.
         export GOGC=40
         export GOMEMLIMIT=11GiB
         export GOMAXPROCS=2

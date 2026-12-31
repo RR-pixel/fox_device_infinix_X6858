@@ -18,7 +18,7 @@ python3 tools/patch_adaptive_ts.py \
   recovery/root/lib/modules/touch/adaptive-ts.ko
 ```
 
-Do not use the X6850 reference module or its patch script; vermagic and image layout differ.
+Do not substitute a module from another device; vermagic and image layout must match this firmware.
 
 ## Trustonic keymint / gatekeeper (static requirements)
 
@@ -27,16 +27,16 @@ Do not use the X6850 reference module or its patch script; vermagic and image la
 
 ```bash
 python3 tools/analyze_trustonic_hal.py \
-  --dump-registry /path/to/tmp/out/vendor/app/mcRegistry \
-  --ref-registry /path/to/ref_X6850/recovery/root/vendor/app/mcRegistry
+  --dump-registry /path/to/stock/vendor/app/mcRegistry \
+  --ref-registry /path/to/this-tree/recovery/root/vendor/app/mcRegistry
 ```
 
 It prints:
 
-- **NEEDED** shared libraries (explains cara B vs stock `rkp-V1-ndk`)
+- **NEEDED** shared libraries (recovery uses stock vendor linker set; compare with ROM `rkp-V1-ndk` layout)
 - **Hard-coded** `vendor/app/mcRegistry/*.tlbin` paths (keymint only embeds `0706…4d`)
 - **Persist keybox** paths used for attestation (optional for decrypt)
-- SHA checks: overlay `0706*` must match **X6858 dump**, not X6850 ref (trustlet differs)
+- SHA checks: overlay `0706*` `.tlbin` files must match **your stock firmware** for this model (trustlet IDs differ between SKUs)
 - mobicore `-r` list from `init.tee.rc`
 
 Keymint boot chain (MTK `TlcKM`): `mcOpenDevice` → `mcOpenTrustlet(vendor/...0706….tlbin)` →

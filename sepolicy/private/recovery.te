@@ -1,16 +1,14 @@
-# Izin minimal untuk boot HAL (sumber: kebijakan recovery X6850).
+# Minimal allows for boot HAL AIDL in recovery (private overlay).
 recovery_only(`
   allow hal_bootctl_default rootfs:dir r_dir_perms;
   allow hal_bootctl_default tmpfs:dir search;
 
-  # OPSIONAL, hapus tanda # hanya jika ingin satu build yang
-  # mencatat semua denial berikutnya tanpa memblokir HAL.
-  # Belum terverifikasi lolos kompilasi di build kita.
+  # Optional: uncomment to audit hal_bootctl denials without enforcing.
   # permissive hal_bootctl_default;
 
   # Embedded libvold (patch 10): ForkExecvp vold_prepare_subdirs for CE storage.
   # Helper domain is enforcing even when recovery is permissive (no patch 05).
-  # Child inherits recovery fds (log, GUI, linker); ref mt6789-vendor16 allows rootfs.
+  # Child inherits recovery fds (log, GUI, linker); rootfs access required for helper binary.
   permissive vold_prepare_subdirs;
   domain_trans(recovery, vold_prepare_subdirs_exec, vold_prepare_subdirs)
   domain_trans(recovery, rootfs, vold_prepare_subdirs)
