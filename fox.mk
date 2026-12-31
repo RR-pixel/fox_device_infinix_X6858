@@ -17,8 +17,9 @@ OF_DEFAULT_KEYMASTER_VERSION := 4.1
 # AIDL Boot HAL
 OF_USE_AIDL_BOOT_CONTROL := 1
 
-# Flashlight
-OF_FLASHLIGHT_ENABLE := 0
+# Flashlight (MTK torch sysfs — init.recovery symlinks torch_level → brightness)
+OF_FLASHLIGHT_ENABLE := 1
+OF_FL_PATH1 := /sys/devices/virtual/torch/torch
 
 # Additional configs
 OF_SUPPORT_VBMETA_AVB2_PATCHING := 1

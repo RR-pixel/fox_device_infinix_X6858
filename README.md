@@ -31,6 +31,7 @@ Camera                  | 50 MP (wide); 2 MP (macro); 13 MP (front)
 - [ ] MTP
 - [ ] Sideload
 - [ ] USB OTG
+- [ ] Flashlight (Stage 3 — build belum diverifikasi di device)
 - [ ] Vibrator
 - [ ] MicroSD
 
