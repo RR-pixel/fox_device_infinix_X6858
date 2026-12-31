@@ -17,9 +17,8 @@ OF_DEFAULT_KEYMASTER_VERSION := 4.1
 # AIDL Boot HAL
 OF_USE_AIDL_BOOT_CONTROL := 1
 
-# Flashlight (MTK torch sysfs — init.recovery symlinks torch_level → brightness)
-OF_FLASHLIGHT_ENABLE := 1
-OF_FL_PATH1 := /sys/devices/virtual/torch/torch
+# Flashlight — off until lazy insmod (autoload bfc479e caused bootloop on device)
+OF_FLASHLIGHT_ENABLE := 0
 
 # Additional configs
 OF_SUPPORT_VBMETA_AVB2_PATCHING := 1

@@ -29,14 +29,6 @@ on boot
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor performance
     write /sys/class/leds/vibrator/trigger transient
     write /sys/class/leds/vibrator/state 1
-    # Camera torch for OrangeFox (OF_FL_PATH1); ko: modules.load.recovery (odm_dlkm stock).
-    wait /sys/devices/virtual/torch/torch/torch_level 10
-    symlink /sys/devices/virtual/torch/torch/torch_level /sys/devices/virtual/torch/torch/brightness
-    chmod 0666 /sys/devices/virtual/torch/torch/torch_level
-    chmod 0666 /sys/devices/virtual/torch/torch/brightness
-    chmod 0666 /sys/devices/virtual/sub_torch/sub_torch/sub_torch_level
-    chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_fault
-    chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_torch
 
 on fs
     wait /dev/block/platform/soc/11270000.ufshci

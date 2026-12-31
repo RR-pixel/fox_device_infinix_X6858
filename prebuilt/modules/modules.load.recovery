@@ -218,9 +218,7 @@ tc_auto_test.ko
 rt_pd_manager.ko
 tran_extcon_usb.ko
 tran_fp.ko
-tran_flashlight.ko
 tc_trancare.ko
-flashlight.ko
 mtk-pwm.ko
 mtk_irtx_pwm.ko
 nfc_i2c.ko
