@@ -165,3 +165,5 @@ tkv_recovery.ko
 sd_tray.ko
 mtk-pwm.ko
 mtk_irtx_pwm.ko
+flashlight.ko
+tran_flashlight.ko
