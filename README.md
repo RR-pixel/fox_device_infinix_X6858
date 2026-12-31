@@ -63,7 +63,3 @@ Optional maintainers’ scripts (touch module patch, Trustonic HAL audit, vendor
 ## License
 
 This device tree is licensed under the **GNU Affero General Public License v3.0** (see [LICENSE](LICENSE)), consistent with the OrangeFox Recovery Project.
-
-## Maintainer
-
-**RR-pixel** — `OF_MAINTAINER` in `fox.mk`.
