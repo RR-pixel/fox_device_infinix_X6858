@@ -5,10 +5,11 @@
 # mount point		fs		device						device2			 device3			flags
 # User writeable partitions
 /boot			emmc		/dev/block/by-name/boot											flags=display=boot;slotselect;backup;flashimg
-/vendor_boot	emmc		/dev/block/by-name/vendor_boot									flags=display=vendor_boot;slotselect;backup;flashimg
+/vendor_boot		emmc		/dev/block/by-name/vendor_boot									flags=display=vendor_boot;slotselect;backup;flashimg
+/init_boot		emmc		/dev/block/by-name/init_boot										flags=display=init_boot;slotselect;backup;flashimg
 /vbmeta			emmc		/dev/block/by-name/vbmeta										flags=display=vbmeta;slotselect;backup;flashimg
-/vbmeta_system	emmc		/dev/block/by-name/vbmeta_system								flags=display=vbmeta_system;slotselect;backup;flashimg
-/vbmeta_vendor	emmc		/dev/block/by-name/vbmeta_vendor								flags=display=vbmeta_vendor;slotselect;backup;flashimg
+/vbmeta_system		emmc		/dev/block/by-name/vbmeta_system								flags=display=vbmeta_system;slotselect;backup;flashimg
+/vbmeta_vendor		emmc		/dev/block/by-name/vbmeta_vendor								flags=display=vbmeta_vendor;slotselect;backup;flashimg
 
 # Firmware
 /dtbo			emmc		/dev/block/by-name/dtbo											flags=display=dtbo;slotselect;backup
@@ -23,11 +24,11 @@
 
 # IMEI and modem related
 /nvdata			ext4		/dev/block/by-name/nvdata										flags=display=nvdata;backup
-/protect_f		ext4		/dev/block/by-name/protect1										flags=display=protect_f;backup
-/protect_s		ext4		/dev/block/by-name/protect2										flags=display=protect_s;backup
+/protect1		ext4		/dev/block/by-name/protect1										flags=display=protect1;backup
+/protect2		ext4		/dev/block/by-name/protect2										flags=display=protect2;backup
 /nvram			emmc		/dev/block/by-name/nvram										flags=display=nvram;backup
 
-# Standard MediaTeks's partitions
+# Standard MediaTek partitions (A/B names confirmed on device: logo_a/b, spmfw_a/b, tee_a/b)
 /expdb			emmc		/dev/block/by-name/expdb										flags=display=expdb
 /logo			emmc		/dev/block/by-name/logo											flags=display=logo;slotselect;backup
 /otp			emmc		/dev/block/by-name/otp											flags=display=otp
@@ -35,9 +36,13 @@
 /spmfw			emmc		/dev/block/by-name/spmfw										flags=display=spmfw;slotselect
 /tee			emmc		/dev/block/by-name/tee											flags=display=tee;slotselect
 
-# Removable Storage
-/sdcard1     	auto		/dev/block/mmcblk1p1				/dev/block/mmcblk1						flags=fsflags=utf8;display="MicroSD";storage;wipeingui;removable
-/usb_otg		auto		/dev/block/sda1					/dev/block/sda		/dev/block/sdd1			flags=fsflags=utf8;display="USB-Storage";storage;wipeingui;removable
+# Removable Storage (no microSD slot on this device; keep the node harmless)
+/sdcard1		auto		/dev/block/mmcblk1p1				/dev/block/mmcblk1						flags=fsflags=utf8;display="MicroSD";storage;wipeingui;removable;backup=0
+/usb_otg		auto		/dev/block/sda1					/dev/block/sda		/dev/block/sdd1			flags=fsflags=utf8;display="USB-Storage";storage;wipeingui;removable;backup=0
 
-# Internal Storage
-/storage        ext4        /data/media/0                                               flags=display="Internal Storage";usermrf;backup=1;fsflags="bind";removable
+# Super logical images (Install Image / raw backup; not a second walk of /data)
+/system_image		emmc		/dev/block/bootdevice/by-name/system							flags=backup;flashimg
+/vendor_image		emmc		/dev/block/bootdevice/by-name/vendor							flags=backup;flashimg
+/system_ext_image	emmc		/dev/block/bootdevice/by-name/system_ext						flags=display="System_EXT Image";backup;flashimg
+/product_image		emmc		/dev/block/bootdevice/by-name/product							flags=display="Product Image";backup;flashimg
+/vendor_dlkm_image	emmc		/dev/block/bootdevice/by-name/vendor_dlkm						flags=display="VendorDLKM Image";backup;flashimg

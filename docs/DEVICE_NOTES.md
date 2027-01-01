@@ -32,11 +32,21 @@ Early builds that autoloaded **torch** via `modules.load.recovery` bricked recov
 
 Verified on hardware: modules load (`lsmod`), sysfs `torch_level`, ADB `echo`, and OrangeFox toolbar toggle.
 
-## Vendor partition backup
+## Vendor partition backup (`twrp.flags`)
 
-Stock mounts persist at **`/mnt/vendor/persist`** (TEE / calibration). OrangeFox `twrp.flags` previously used ext4 **`/persist`**, which cannot remount a busy block device — backup UI showed **0 MB**. Persist is now listed as **`/persist_image`** (`emmc` raw dump of `by-name/persist`), same idea as the X6850 tree.
+Stock mounts persist at **`/mnt/vendor/persist`** (TEE / calibration). OrangeFox previously listed ext4 **`/persist`**, which cannot remount a busy block device — backup UI showed **0 MB**. Persist is **`/persist_image`** (`emmc` raw dump of `by-name/persist`).
 
-`nvcfg`, `nvdata`, `protect_f`, and `protect_s` are small ext4 volumes. The backup UI reports **used** space (often well under 1 MB except nvdata), not GPT capacity. Typical used sizes on this device: nvcfg ~0.09 MB, nvdata ~6 MB, protect_f/s ~0.15 MB.
+`nvcfg`, `nvdata`, `protect1`, and `protect2` are small ext4 volumes (stock init mounts them at `/mnt/vendor/protect_f` / `protect_s`; the backup UI uses the GPT names). The backup UI reports **used** space (often well under 1 MB except nvdata), not GPT capacity. Typical used sizes on this device: nvcfg ~0.09 MB, nvdata ~6 MB, protect1/2 ~0.15 MB.
+
+There is **no Internal Storage backup target**. A bind of `/data/media/0` with `backup=1` walked the photo tree a second time and made “Updating partition details…” slower; files are already inside **Data**. File manager still uses `/data/media/0` after decrypt.
+
+A/B names confirmed on-device (`*_a` / `*_b`): **`boot`**, **`vendor_boot`**, **`init_boot`**, **`dtbo`**, **`logo`**, **`spmfw`**, **`tee`**, **`vbmeta*`**. `slotselect` is required there. Stock `fstab.mt6789` omits `slotselect` on some of these — trust GPT / `by-name`, not that file alone.
+
+- **`init_boot`** — GKI ramdisk; `backup` + `flashimg` (Install Image).
+- **`tee`** — `by-name/tee` + `slotselect` (`tee_a` / `tee_b`); display only.
+- Super logical **`system_image` / `vendor_image` / `system_ext_image` / `product_image` / `vendor_dlkm_image`** — raw `emmc` backup and Install Image. `flashimg` is not the same as Restore (Restore still uses a Fox backup archive).
+
+SoC firmware (`ccu`, `gpueb`, `apusys*`, modem, `gz*`, …) stays out of the backup list.
 
 ## Patches
 

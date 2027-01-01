@@ -38,10 +38,10 @@ Status meanings:
 
 | Topic | Notes |
 |-------|--------|
-| **Updating partition details…** | After decrypt, OrangeFox walks `/data` to estimate backup size (~tens of GB). Can take ~1 minute on full userdata; not a decrypt failure. |
+| **Updating partition details…** | After decrypt, OrangeFox walks **Data** (`/data`) to estimate backup size. Can take ~1 minute on full userdata; not a decrypt failure. Internal Storage is **not** a separate backup target (it duplicated that walk). |
 | **Lock screen after timeout** | Shows clock / battery / temperature without re-prompting pattern; swipe-up may need several attempts. |
 | **Recovery reboot** | Full reboot clears CE keys in RAM — pattern entry is expected again. |
-| **Persist backup size** | Persist is mounted at `/mnt/vendor/persist` for TEE. Listing it as ext4 `/persist` showed **0 MB**. The tree now backs up persist as a **raw** `emmc` image (`persist_image` in `twrp.flags`); needs a new `vendor_boot` flash. Used size of **nvcfg / nvdata / protect_*** in the backup UI is normal. |
+| **Persist backup size** | Persist is mounted at `/mnt/vendor/persist` for TEE. Listing it as ext4 `/persist` showed **0 MB**. The tree backs it up as raw `persist_image`; needs a new `vendor_boot` flash. Used size of **nvcfg / nvdata / protect1 / protect2** is normal. |
 
 ## Not tested / not applicable
 
