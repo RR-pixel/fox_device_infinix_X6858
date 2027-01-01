@@ -22,7 +22,7 @@ Do not substitute a module from another device; vermagic and image layout must m
 
 ## Torch modules (`recovery/root/lib/modules/torch/`)
 
-Stock `flashlight.ko` and `tran_flashlight.ko` from `odm_dlkm` ship in the recovery overlay (same pattern as touch). They are **not** in `prebuilt/modules` load lists; `init.recovery.mt6789.rc` loads them after first-stage `tc_*` modules.
+Stock `flashlight.ko` and `tran_flashlight.ko` from `odm_dlkm` ship in the recovery overlay (same pattern as touch). They are **not** in `prebuilt/modules` load lists; `init.recovery.mt6789.rc` loads them on `on boot` after first-stage `tc_*` and **`mtk_pbm`** (from `vendor_dlkm` in `prebuilt/modules`, listed in `modules.load.recovery`).
 
 ```bash
 adb shell ls /lib/modules/torch/

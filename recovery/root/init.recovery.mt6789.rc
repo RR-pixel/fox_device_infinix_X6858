@@ -29,7 +29,8 @@ on boot
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor performance
     write /sys/class/leds/vibrator/trigger transient
     write /sys/class/leds/vibrator/state 1
-    # Torch (recovery overlay ko; not modules.load*). Order: flashlight -> tran_flashlight.
+    # Torch (overlay ko; not modules.load*). mtk_pbm chain is first-stage via modules.load.recovery.
+    # Order: flashlight -> tran_flashlight (needs mtk_pbm + tc_misc_intf from vendor ramdisk).
     insmod /lib/modules/torch/flashlight.ko
     insmod /lib/modules/torch/tran_flashlight.ko
     symlink /sys/devices/virtual/torch/torch/torch_level /sys/devices/virtual/torch/torch/brightness

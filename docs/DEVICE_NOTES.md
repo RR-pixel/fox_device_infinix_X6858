@@ -24,12 +24,13 @@ MTK torch uses `flashlight.ko` + `tran_flashlight.ko` from stock `odm_dlkm`.
 
 - Modules live under **`recovery/root/lib/modules/torch/`** (recovery ramdisk overlay only).
 - They are **not** copied into `prebuilt/modules/` and **not** listed in `modules.load` or `modules.load.recovery` (avoids first-stage autoload bootloops).
-- `init.recovery.mt6789.rc` runs `insmod` in order (`flashlight` → `tran_flashlight`) on **`on boot`**, after first-stage has loaded the `tc_*` charger stack (`sys.boot_completed` is not reliable in recovery).
+- Stock `flashlight.ko` **`depends:`** `mtk_pbm`, `tc_misc_intf`. The `tc_*` stack is first-stage from `prebuilt/modules` (`modules.load.recovery`); **`mtk_mdpm.ko`**, **`mtk_dynamic_loading_throttling.ko`**, and **`mtk_pbm.ko`** are copied from stock **`vendor_dlkm`** into `prebuilt/modules` and listed in **`modules.load.recovery`** (not the torch `.ko` files).
+- `init.recovery.mt6789.rc` runs `insmod` (`flashlight` → `tran_flashlight`) on **`on boot`**, after first-stage modules are up (`sys.boot_completed` is not reliable in recovery).
 - `OF_FL_PATH1` points at `/sys/devices/virtual/torch/torch`; init symlinks `torch_level` → `brightness` for OrangeFox.
 
-Early builds that autoloaded torch via `modules.load.recovery` bricked recovery boot before the UI. **Keep torch out of vendor ramdisk load lists.**
+Early builds that autoloaded **torch** via `modules.load.recovery` bricked recovery boot before the UI. **Keep `flashlight.ko` / `tran_flashlight.ko` out of vendor ramdisk load lists.**
 
-If insmod fails, recovery should still boot; verify with ADB: `ls /lib/modules/torch/` and manual `insmod` before reporting regressions.
+If sysfs is missing, `insmod` errors that say “No such file or directory” often mean **missing kernel symbols** (check `mtk_pbm` with `lsmod`). Recovery should still boot; verify with ADB: `ls /lib/modules/torch/` and manual `insmod` in dependency order before reporting regressions.
 
 Flash **`vendor_boot` only** for tests; keep a stock backup and both slot images if possible.
 

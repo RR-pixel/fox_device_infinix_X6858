@@ -200,6 +200,9 @@ tc_gauge.ko
 tran_charge_transfer.ko
 tran_cps4021.ko
 tc_pmic.ko
+mtk_mdpm.ko
+mtk_dynamic_loading_throttling.ko
+mtk_pbm.ko
 tc_misc_intf.ko
 tc_pd_adapter.ko
 tc_charger_framework.ko

@@ -60,6 +60,7 @@
 /lib/modules/clk-mt6789-img.ko: /lib/modules/clk-common.ko /lib/modules/aee_aed.ko
 /lib/modules/mtk_tinysys_ipi.ko: /lib/modules/mtk_rpmsg_mbox.ko /lib/modules/mtk-mbox.ko
 /lib/modules/mtk_dcm.ko:
+/lib/modules/mtk_dynamic_loading_throttling.ko:
 /lib/modules/mtk-dvfsrc-regulator.ko: /lib/modules/mtk-dvfsrc.ko
 /lib/modules/clkbuf.ko:
 /lib/modules/mtk-mbox-mailbox.ko:
@@ -73,6 +74,7 @@
 /lib/modules/tc_auto_test.ko: /lib/modules/tc_misc_intf.ko /lib/modules/tc_adapter_class.ko /lib/modules/tc_charger_class.ko /lib/modules/tc_algorithm_class.ko /lib/modules/tc_common_class.ko /lib/modules/bootprof.ko
 /lib/modules/pinctrl-mtk-common-v2_debug.ko: /lib/modules/pinctrl-mtk-v2.ko
 /lib/modules/tran_extcon_usb.ko: /lib/modules/tc_tcpc.ko /lib/modules/tcpc_class.ko /lib/modules/tc_misc_intf.ko /lib/modules/tc_adapter_class.ko /lib/modules/tc_charger_class.ko /lib/modules/tc_algorithm_class.ko /lib/modules/tc_common_class.ko /lib/modules/bootprof.ko /lib/modules/pd_dbg_info.ko
+/lib/modules/mtk_pbm.ko: /lib/modules/mtk_mdpm.ko /lib/modules/mtk_dynamic_loading_throttling.ko
 /lib/modules/mtk_panel_ext.ko:
 /lib/modules/pmic_lvsys_notify.ko:
 /lib/modules/mmprofile.ko: /lib/modules/aee_aed.ko
@@ -179,6 +181,7 @@
 /lib/modules/rt4831a_drv.ko: /lib/modules/leds-mtk.ko /lib/modules/tran_key_bigdata.ko /lib/modules/thd.ko /lib/modules/transsion_tranlog.ko
 /lib/modules/mkp.ko: /lib/modules/mrdump.ko
 /lib/modules/clk-mt6789-audiosys.ko: /lib/modules/clk-common.ko /lib/modules/aee_aed.ko
+/lib/modules/mtk_mdpm.ko:
 /lib/modules/mtk_disp_notify.ko:
 /lib/modules/mtk_iommu_util.ko:
 /lib/modules/tran_ldo.ko:
