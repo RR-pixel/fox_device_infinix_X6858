@@ -29,6 +29,15 @@ on boot
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor performance
     write /sys/class/leds/vibrator/trigger transient
     write /sys/class/leds/vibrator/state 1
+    # Torch (recovery overlay ko; not modules.load*). Order: flashlight -> tran_flashlight.
+    insmod /lib/modules/torch/flashlight.ko
+    insmod /lib/modules/torch/tran_flashlight.ko
+    symlink /sys/devices/virtual/torch/torch/torch_level /sys/devices/virtual/torch/torch/brightness
+    chmod 0666 /sys/devices/virtual/torch/torch/torch_level
+    chmod 0666 /sys/devices/virtual/torch/torch/brightness
+    chmod 0666 /sys/devices/virtual/sub_torch/sub_torch/sub_torch_level
+    chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_fault
+    chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_torch
 
 on fs
     wait /dev/block/platform/soc/11270000.ufshci
@@ -85,18 +94,6 @@ on property:ro.crypto.state=encrypted && property:ro.boot.dynamic_partitions=tru
 on property:ro.vendor.trustonic.ready=true
     start vendor.gatekeeper-default
     start vendor.keymint-trustonic
-
-# Torch: stock odm_dlkm modules in recovery overlay (lib/modules/torch/), not in
-# modules.load / modules.load.recovery. Load after first-stage charger/tc_* modules.
-on property:sys.boot_completed=1
-    insmod /lib/modules/torch/flashlight.ko
-    insmod /lib/modules/torch/tran_flashlight.ko
-    symlink /sys/devices/virtual/torch/torch/torch_level /sys/devices/virtual/torch/torch/brightness
-    chmod 0666 /sys/devices/virtual/torch/torch/torch_level
-    chmod 0666 /sys/devices/virtual/torch/torch/brightness
-    chmod 0666 /sys/devices/virtual/sub_torch/sub_torch/sub_torch_level
-    chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_fault
-    chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_torch
 
 on property:servicemanager.ready=true
     setprop sys.boot_completed 1

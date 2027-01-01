@@ -24,7 +24,7 @@ MTK torch uses `flashlight.ko` + `tran_flashlight.ko` from stock `odm_dlkm`.
 
 - Modules live under **`recovery/root/lib/modules/torch/`** (recovery ramdisk overlay only).
 - They are **not** copied into `prebuilt/modules/` and **not** listed in `modules.load` or `modules.load.recovery` (avoids first-stage autoload bootloops).
-- `init.recovery.mt6789.rc` runs `insmod` in order (`flashlight` → `tran_flashlight`) on **`sys.boot_completed=1`**, after first-stage has loaded the `tc_*` charger stack.
+- `init.recovery.mt6789.rc` runs `insmod` in order (`flashlight` → `tran_flashlight`) on **`on boot`**, after first-stage has loaded the `tc_*` charger stack (`sys.boot_completed` is not reliable in recovery).
 - `OF_FL_PATH1` points at `/sys/devices/virtual/torch/torch`; init symlinks `torch_level` → `brightness` for OrangeFox.
 
 Early builds that autoloaded torch via `modules.load.recovery` bricked recovery boot before the UI. **Keep torch out of vendor ramdisk load lists.**
