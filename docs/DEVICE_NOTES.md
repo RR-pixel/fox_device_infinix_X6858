@@ -30,9 +30,13 @@ MTK torch uses `flashlight.ko` + `tran_flashlight.ko` from stock `odm_dlkm`.
 
 Early builds that autoloaded **torch** via `modules.load.recovery` bricked recovery boot before the UI. **Keep `flashlight.ko` / `tran_flashlight.ko` out of vendor ramdisk load lists.**
 
-If sysfs is missing, `insmod` errors that say “No such file or directory” often mean **missing kernel symbols** (check `mtk_pbm` with `lsmod`). Recovery should still boot; verify with ADB: `ls /lib/modules/torch/` and manual `insmod` in dependency order before reporting regressions.
+Verified on hardware: modules load (`lsmod`), sysfs `torch_level`, ADB `echo`, and OrangeFox toolbar toggle.
 
-Flash **`vendor_boot` only** for tests; keep a stock backup and both slot images if possible.
+## Vendor partition backup
+
+Stock mounts persist at **`/mnt/vendor/persist`** (TEE / calibration). OrangeFox `twrp.flags` previously used ext4 **`/persist`**, which cannot remount a busy block device — backup UI showed **0 MB**. Persist is now listed as **`/persist_image`** (`emmc` raw dump of `by-name/persist`), same idea as the X6850 tree.
+
+`nvcfg`, `nvdata`, `protect_f`, and `protect_s` are small ext4 volumes. The backup UI reports **used** space (often well under 1 MB except nvdata), not GPT capacity. Typical used sizes on this device: nvcfg ~0.09 MB, nvdata ~6 MB, protect_f/s ~0.15 MB.
 
 ## Patches
 

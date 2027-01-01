@@ -27,7 +27,7 @@ Maintainer notes (FBE, Trustonic, flashlight, flashing): **[docs/DEVICE_NOTES.md
 | ADB, display, touch, MTP, USB OTG | Working |
 | FBE decrypt (pattern) | Working |
 | Partition backup / file manager (light test) | Working |
-| Flashlight | Experimental ([details](docs/DEVICE_NOTES.md#flashlight)) |
+| Flashlight | Working ([details](docs/DEVICE_NOTES.md#flashlight)) |
 | FastbootD, ZIP flash, sideload, slot switch | Not tested |
 | microSD | N/A (no slot) |
 
