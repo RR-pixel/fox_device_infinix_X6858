@@ -17,9 +17,9 @@ OF_DEFAULT_KEYMASTER_VERSION := 4.1
 # AIDL Boot HAL
 OF_USE_AIDL_BOOT_CONTROL := 1
 
-# Camera torch (MTK torch_level symlinked to brightness in init; modules under recovery/root/lib/modules/torch/)
+# Torch: OrangeFox writes $OF_FL_PATH1/brightness; MTK sysfs uses torch_level (see init symlink).
 OF_FLASHLIGHT_ENABLE := 1
-OF_FL_PATH1 := /sys/devices/virtual/torch/torch
+OF_FL_PATH1 := /system/etc/flashlight
 
 # Additional configs
 OF_SUPPORT_VBMETA_AVB2_PATCHING := 1

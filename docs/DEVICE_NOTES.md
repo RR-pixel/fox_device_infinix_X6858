@@ -26,7 +26,7 @@ MTK torch uses `flashlight.ko` + `tran_flashlight.ko` from stock `odm_dlkm`.
 - They are **not** copied into `prebuilt/modules/` and **not** listed in `modules.load` or `modules.load.recovery` (avoids first-stage autoload bootloops).
 - Stock `flashlight.ko` **`depends:`** `mtk_pbm`, `tc_misc_intf`. The `tc_*` stack is first-stage from `prebuilt/modules` (`modules.load.recovery`); **`mtk_mdpm.ko`**, **`mtk_dynamic_loading_throttling.ko`**, and **`mtk_pbm.ko`** are copied from stock **`vendor_dlkm`** into `prebuilt/modules` and listed in **`modules.load.recovery`** (not the torch `.ko` files).
 - `init.recovery.mt6789.rc` runs `insmod` (`flashlight` → `tran_flashlight`) on **`on boot`**, after first-stage modules are up (`sys.boot_completed` is not reliable in recovery).
-- `OF_FL_PATH1` points at `/sys/devices/virtual/torch/torch`; init symlinks `torch_level` → `brightness` for OrangeFox.
+- **`OF_FL_PATH1`** is `/system/etc/flashlight` (OrangeFox writes `brightness` + reads `max_brightness`). After `insmod`, init symlinks `torch_level` → `/system/etc/flashlight/brightness` (symlinks under sysfs often fail).
 
 Early builds that autoloaded **torch** via `modules.load.recovery` bricked recovery boot before the UI. **Keep `flashlight.ko` / `tran_flashlight.ko` out of vendor ramdisk load lists.**
 

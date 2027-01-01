@@ -26,7 +26,10 @@ Stock `flashlight.ko` and `tran_flashlight.ko` from `odm_dlkm` ship in the recov
 
 ```bash
 adb shell ls /lib/modules/torch/
+adb shell ls -l /system/etc/flashlight/
 adb shell "echo 1 > /sys/devices/virtual/torch/torch/torch_level"
+# UI path after init symlink:
+adb shell "echo 1 > /system/etc/flashlight/brightness"
 ```
 
 ## Trustonic keymint / gatekeeper (static requirements)

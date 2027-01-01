@@ -33,9 +33,10 @@ on boot
     # Order: flashlight -> tran_flashlight (needs mtk_pbm + tc_misc_intf from vendor ramdisk).
     insmod /lib/modules/torch/flashlight.ko
     insmod /lib/modules/torch/tran_flashlight.ko
-    symlink /sys/devices/virtual/torch/torch/torch_level /sys/devices/virtual/torch/torch/brightness
+    # OrangeFox opens OF_FL_PATH1/brightness; symlink into sysfs is not reliable.
+    symlink /sys/devices/virtual/torch/torch/torch_level /system/etc/flashlight/brightness
     chmod 0666 /sys/devices/virtual/torch/torch/torch_level
-    chmod 0666 /sys/devices/virtual/torch/torch/brightness
+    chmod 0666 /system/etc/flashlight/brightness
     chmod 0666 /sys/devices/virtual/sub_torch/sub_torch/sub_torch_level
     chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_fault
     chmod 0666 /sys/devices/virtual/flashlight_core/flashlight/flashlight_torch
