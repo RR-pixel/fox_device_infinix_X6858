@@ -13,7 +13,7 @@ Custom recovery device tree for **OrangeFox Recovery 14.1** on the Infinix Note 
 | SoC | MediaTek Helio G100 Ultimate (MT6789) |
 | RAM / storage | 8 GB / 256 GB UFS |
 | Display | 6.78″ 1080×2436 |
-| Firmware | 16 `X6858-16.2.0.150SP06` |
+| Firmware | 16 `16.2.0.135SP15(OP008PF001AZ)` |
 | Fingerprint | `Infinix/X6858-OP/Infinix-X6858:16/BP2A.250605.031.A3/301550011:user/release-keys` |
 | Kernel | 6.12.38 |
 | Recovery image | `vendor_boot` (64 MiB), ramdisk fragment + prebuilt kernel / DTB |
